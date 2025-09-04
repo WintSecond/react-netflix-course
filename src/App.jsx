@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useDebounce } from './hooks/useDebounce,js'
+import { useTheme } from './hooks/useTheme,js'
 import MovieCard from './MovieCard'
 import { MOVIES } from './movies.data'
-import { useTheme } from './hooks/useTheme,js'
+
 
 
 function App() {
@@ -11,8 +12,10 @@ function App() {
   const [searchTerm, setSearchTerm] = useState('')
   const debounceSearch = useDebounce(searchTerm, 500)
 
-  const movies = MOVIES.filter(movie => movie.name.toLowerCase().includes(debounceSearch.toLowerCase())
-  )
+  const movies = useMemo(() => {
+    return MOVIES.filter(movie => movie.name.toLowerCase().includes(debounceSearch.toLowerCase())
+    )
+  }, [debounceSearch])
 
   return (
     <>
