@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useDebounce } from './hooks/useDebounce,js'
-import { MovieCard } from './MovieCard'
+import MovieCard from './MovieCard'
 import { MOVIES } from './movies.data'
 import { useTheme } from './hooks/useTheme,js'
 

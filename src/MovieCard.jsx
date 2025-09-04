@@ -1,8 +1,8 @@
-import { useState } from "react";
-import { FavoriteButton } from "./FavoriteButton";
+import { memo, useState } from "react";
+import FavoriteButton from "./FavoriteButton";
 import { Modal } from "./components/ui/Modal";
 
-export function MovieCard({ image, rating, trailerYoutubeId }) {
+function MovieCard({ image, rating, trailerYoutubeId }) {
     const [isOpenTrailer, setIsOpenTrailer] = useState(false)
 
     return (
@@ -10,7 +10,7 @@ export function MovieCard({ image, rating, trailerYoutubeId }) {
             {isOpenTrailer && (
                 <Modal onClose={() => { setIsOpenTrailer(false) }}>
                     <iframe width="373" height="210"
-                        src={'https://www.youtube.com/embed/${trailerYoutubeId}?amp;controls=0'} title="YouTube video player"
+                        src={`https://www.youtube.com/embed/${trailerYoutubeId}?amp;controls=0`} title="YouTube video player"
                         frameborder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
                     </iframe>
@@ -42,3 +42,5 @@ export function MovieCard({ image, rating, trailerYoutubeId }) {
         </div >
     )
 }
+
+export default memo(MovieCard)
