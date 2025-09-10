@@ -1,6 +1,7 @@
 import { memo, useCallback, useState } from "react";
 import FavoriteButton from "./FavoriteButton";
 import { Modal } from "./components/ui/Modal";
+import { Link } from "react-router-dom";
 
 function MovieCard({ image, rating, trailerYoutubeId }) {
     const [isOpenTrailer, setIsOpenTrailer] = useState(false)
@@ -14,8 +15,8 @@ function MovieCard({ image, rating, trailerYoutubeId }) {
                 <Modal onClose={() => { setIsOpenTrailer(false) }}>
                     <iframe width="373" height="210"
                         src={`https://www.youtube.com/embed/${trailerYoutubeId}?amp;controls=0`} title="YouTube video player"
-                        frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                        frameBorder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen>
                     </iframe>
                 </Modal>
             )}
@@ -36,6 +37,11 @@ function MovieCard({ image, rating, trailerYoutubeId }) {
                     }}>
                     🎥
                 </button>
+                <Link
+                    to={`/movie/${trailerYoutubeId}`}
+                    className="btn">
+                    🔗
+                </Link>
             </div>
 
             {/* Градиент и рейтинг */}

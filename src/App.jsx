@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
-import { useDebounce } from './hooks/useDebounce,js'
-import { useTheme } from './hooks/useTheme,js'
+import { useDebounce } from './hooks/useDebounce.js'
+import { useTheme } from './hooks/useTheme.js'
 import MovieCard from './MovieCard'
 import { MOVIES } from './movies.data'
 
@@ -19,8 +19,7 @@ function App() {
 
   return (
     <>
-      <div className="min-h-screen w-full bg-white dark:bg-black 
-      text-black dark:text-white px-6 py-5">
+      <div>
         <header className="mb-10 flex items-center justify-between">
           <img src="/netflix.png" alt="Netflix" className="h-8 w-auto" />
 
